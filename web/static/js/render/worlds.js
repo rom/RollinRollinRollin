@@ -91,7 +91,7 @@ function cloudSea(look) {
   });
 }
 // ---------------------------------------------------------------------- props
-const PROPS = {
+export const PROPS = {
   palm(r) {
     const L = [], H = 6 + r() * 2.5, bend = 1.4 + r() * 1.4, at = (t) => [bend * t * t, H * t];
     for (let i = 0; i < 12; i++) { const t = i / 12, [x, y] = at(t), [x2] = at(t + 1 / 12); L.push([cyl(0.2 - t * 0.09, 0.27 - t * 0.09, H / 12 + 0.05, 9), i % 2 ? '#9b7448' : '#846038', M(x, y + H / 24, 0, 0, 0, -Math.atan2(x2 - x, H / 12))]); }

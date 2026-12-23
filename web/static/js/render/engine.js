@@ -69,6 +69,8 @@ export class Engine {
     this.sun.color.set(L.sun); this.sun.intensity = L.sunI; this.fill.color.set(L.sky[1]); this.fill.groundColor.set(L.under); this.fill.intensity = L.dark ? 1.0 : 0.3; this.r.toneMappingExposure = L.exposure;
     this.sunDir = new THREE.Vector3(...L.sunDir).normalize();
   }
+  // "lights out": only a lamp around the ball remains
+  dark(on) { const L = this.look; if (!L) return; const k = on ? 0.05 : 1; this.sun.intensity = L.sunI * k; this.fill.intensity = (L.dark ? 1 : 0.3) * (on ? 0.12 : 1); this.scene.environmentIntensity = L.amb * (on ? 0.06 : 1); }
   time(t, b) { clock.value = t; beat.value = b; }
   render(dt) {
     if (this.env) this.env.update(clock.value, this.cam);

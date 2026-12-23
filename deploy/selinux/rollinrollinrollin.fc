@@ -1,0 +1,7 @@
+/usr/local/bin/rollinrollinrollin                  --  gen_context(system_u:object_r:rollinrollinrollin_exec_t,s0)
+/etc/rollinrollinrollin(/.*)?                          gen_context(system_u:object_r:rollinrollinrollin_etc_t,s0)
+/etc/rollinrollinrollin/tls(/.*)?                      gen_context(system_u:object_r:rollinrollinrollin_cert_t,s0)
+/var/lib/rollinrollinrollin(/.*)?                      gen_context(system_u:object_r:rollinrollinrollin_var_lib_t,s0)
+/var/lib/private/rollinrollinrollin(/.*)?              gen_context(system_u:object_r:rollinrollinrollin_var_lib_t,s0)
+/etc/systemd/system/rollinrollinrollin.*           --  gen_context(system_u:object_r:rollinrollinrollin_unit_file_t,s0)
+/usr/lib/systemd/system/rollinrollinrollin.*       --  gen_context(system_u:object_r:rollinrollinrollin_unit_file_t,s0)

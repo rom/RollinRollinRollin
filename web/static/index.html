@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="generator" content="RollinRollinRollin {{VERSION}}">
+<meta name="theme-color" content="#2b1055">
+<meta name="description" content="RollinRollinRollin – roll a monkey in a glass ball through 60 tilting levels and get the cinnamon buns back.">
+<title>{{TITLE}}</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="RollinRollinRollin"></canvas>
+<div id="hud" hidden></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="tjump" type="button" aria-label="Jump">⬆</button></div>
+<div id="film" hidden><div class="bar top"></div><div class="bar bottom"><p id="cap"></p></div><button id="skip" type="button"></button></div>
+<main id="ui"></main>
+<div id="flash"></div>
+<div id="fps" hidden></div>
+<div id="boot"><div class="spin"></div><p>RollinRollinRollin</p></div>
+<noscript>RollinRollinRollin needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

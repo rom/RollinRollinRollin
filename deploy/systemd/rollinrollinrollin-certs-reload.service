@@ -1,0 +1,9 @@
+# Started by rollinrollinrollin-certs-reload.path. The server re-reads the
+# certificate on SIGHUP (ExecReload of rollinrollinrollin.service).
+[Unit]
+Description=Reload the RollinRollinRollin TLS certificate
+After=rollinrollinrollin.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl try-reload-or-restart rollinrollinrollin.service
