@@ -12,7 +12,7 @@
 #              on port 80 (e.g. nginx, see deploy/nginx) must serve it.
 #              Without -w, standalone mode is used: certbot listens on port 80
 #              itself, so port 80 must be free during issuance and renewal
-#              (disable RollinRollinRollin' HTTP redirect port, use -S, or use -w).
+#              (disable RollinRollinRollin's HTTP redirect port, use -S, or use -w).
 #   -S         standalone mode with a short stop of the service around each
 #              issuance/renewal (certbot --pre-hook/--post-hook), for when
 #              RollinRollinRollin itself holds port 80 ("httpRedirectPort": 80)

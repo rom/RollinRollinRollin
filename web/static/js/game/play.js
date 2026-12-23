@@ -56,12 +56,12 @@ export class LevelPlay extends Arena {
     this.cam.snap(lv.start.yaw); this.roller.yaw = lv.start.yaw; this.a.play(lv.world, lv.id); this.a.rush = false;
     this.hud.level(this); this.set('intro'); this.intro = o.quick ? 0 : o.first ? 4.2 : 2.6; this.fly = lv.route.filter((r) => r.mover === undefined).map((r) => new THREE.Vector3(r.p[0], r.p[1] + 1, r.p[2])); this.curve = new THREE.CatmullRomCurve3(this.fly.filter((_, i, a) => i % 3 === 0 || i === a.length - 1), false, 'centripetal');
   }
-  act(a) { if (a === 'camera') { settings.camera = CAMS[(CAMS.indexOf(settings.camera) + 1) % CAMS.length]; save(); this.hud.toast(t('cam', t('c_' + settings.camera))); } else if (a === 'jump' && this.phase === 'intro') this.pt = 99; else if (a === 'jump' && this.phase === 'goal' && this.pt > 1) this.pt = 99; }
+  act(a) { if (a === 'camera') { settings.camera = CAMS[(CAMS.indexOf(settings.camera) + 1) % CAMS.length]; save(); this.hud.toast(t('cam', t('c_' + settings.camera))); } else if (a === 'jump' && this.phase === 'intro') this.pt = 99; else if (a === 'jump' && this.phase === 'play') this.jumpT = 0.12; else if (a === 'jump' && this.phase === 'goal' && this.pt > 1) this.pt = 99; }
   update(dt) {
     const w = this.w, b = this.b, lv = this.lv, ph = this.phase; if (ph === 'load' || this.over) return; this.pt += dt; const sim = this.o.mods.fast ? 1.2 : 1;
     const e = this.e; let ix = 0, iz = 0;
     if (ph === 'play' && !this.bot) { const [mx, my] = this.app.input.move(0); [ix, iz] = this.cam.world(mx, my); }
-    this.acc = Math.min(0.1, this.acc + dt * sim); const jump = this.app.input.held('jump');
+    this.acc = Math.min(0.1, this.acc + dt * sim); const jump = this.app.input.held('jump') || this.jumpT > 0; this.jumpT = Math.max(0, (this.jumpT || 0) - dt);
     while (this.acc >= DT) {
       this.acc -= DT; w.t += DT; if (ph === 'intro' || ph === 'ready') { w.stepBall(b, 0, 0, false, true); b.v[0] *= 0.9; b.v[2] *= 0.9; if (this.w.level.start) { b.p[0] = lv.start.p[0]; b.p[2] = lv.start.p[2]; } continue; }
       const prev = [...b.p];

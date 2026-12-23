@@ -127,6 +127,7 @@ export const PROPS = {
   knot(r) { const t = (r() * 5) | 0, c = ['#ff2f8f', '#20e0d0', '#ffe600', '#7a4dff', '#ff7a2f'][(r() * 5) | 0]; return prop([[[new THREE.TorusKnotGeometry(0.8, 0.26, 130, 16, 2, 3), new THREE.TorusGeometry(0.9, 0.34, 22, 48), new THREE.OctahedronGeometry(1.15, 0), new THREE.BoxGeometry(1.4, 1.4, 1.4, 1, 1, 1), new THREE.SphereGeometry(1, 34, 24)][t], c]]); },
 };
 
+export const night = { value: 1 };
 export class Surroundings {
   constructor(world, { level, quality = 2, seed = 1 } = {}) {
     this.group = new THREE.Group(); this.world = world; this.look = LOOKS[world]; this.anim = []; this.dis = [];
@@ -137,6 +138,9 @@ export class Surroundings {
     this.pts = pts; const b = pts.reduce((a, p) => [Math.min(a[0], p[0]), Math.max(a[1], p[0]), Math.min(a[2], p[2]), Math.max(a[3], p[2]), Math.min(a[4], p[1])], [0, 0, 0, 0, 0]);
     this.c = [(b[0] + b[1]) / 2, (b[2] + b[3]) / 2]; this.rad = Math.max(b[1] - b[0], b[3] - b[2]) / 2; this.low = Math.min(0, b[4]);
     this[world]();
+    // the sky, the sea and other glowing things do not care about lamps, so
+    // "lights out" has to turn them down one by one
+    this.group.traverse((o) => { const m = o.material; if (!m?.isShaderMaterial || m.uniforms.uNight) return; m.uniforms.uNight = night; const f = m.fragmentShader, i = f.lastIndexOf('}'); m.fragmentShader = 'uniform float uNight;\n' + f.slice(0, i) + '\n gl_FragColor.rgb*=uNight; }'; });
   }
   far(p, d) { for (const q of this.pts) if (Math.hypot(q[0] - p[0], q[2] - p[1]) < d) return false; return true; }
   // a random place around the course, at least d away from it

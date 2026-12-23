@@ -20,7 +20,7 @@ const size = (s) => [s.w || 640, s.h || 400];
 const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] });
 for (const n of names) {
   const [name, lang = 'en', dims, extra] = n.split('@'); let s = SHOTS[name]; if (!s) s = (await import('./scenes.mjs')).default[name]; if (!s) throw new Error('unknown picture ' + name);
-  const [w, h] = dims ? dims.split('x').map(Number) : size(s), x = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: s.dpr || 1, hasTouch: !!s.touch });
+  const [w, h] = dims ? dims.split('x').map(Number) : size(s), x = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: +process.env.DPR || 1, hasTouch: !!s.touch });
   const p = await x.newPage(); p.on('pageerror', (e) => console.log(name, e.message)); await p.addInitScript(([l, st]) => localStorage.setItem('rrr.settings', JSON.stringify({ theme: 'candy', quality: 'low', demo: false, lang: l, motion: false, ...st })), [lang, s.set || {}]);
   await p.goto(base + '/'); const ready = () => p.waitForFunction(() => window.rrr && !rrr.busy && rrr.play && document.querySelector('#boot').classList.contains('out'), 0, { timeout: 120000 }); await ready();
   await p.evaluate((Q) => { const E = rrr.engine; window.real = E.render; E.render = () => {}; rrr.watch = () => {}; E.set({ quality: Q }); rrr.autoPause = () => {}; }, process.env.QUALITY || 'high');
@@ -30,12 +30,12 @@ for (const n of names) {
     let top = 0; ch.b.head.getWorldPosition(E.cam.position); top = E.cam.position.y; E.cam.position.set(0, top + 0.1, 1.42); E.cam.fov = 34; E.cam.updateProjectionMatrix(); E.cam.lookAt(0, top + 0.06, 0); E.focus.set(0, top, 0);
   }, s.face);
   else {
-    if (s.go) { await p.evaluate(() => rrr.ui.clear()); await p.evaluate(s.go + '; 0'); await p.waitForTimeout(200); await ready(); }
+    if (s.go) { if (!/^rrr\.play/.test(s.go)) await p.evaluate(() => rrr.ui.clear()); await p.evaluate(s.go + '; 0'); await p.waitForTimeout(200); await ready(); }
     await p.evaluate(async (T) => { let t = 0; while (t < T) { for (let i = 0; i < 40 && t < T; i++) { if (rrr.busy || rrr.ui.open && !rrr.play.menu) break; rrr.play.update(1 / 60); t += 1 / 60; } await new Promise((r) => setTimeout(r, rrr.busy ? 40 : 0)); } rrr.paused = true; }, s.t || 2.5);
     for (const c of s.click || []) await p.locator('#ui .f', { hasText: c }).first().click();
   }
   if (s.bare) await p.evaluate(() => { for (const i of ['hud', 'ui', 'film', 'touch', 'boot']) document.getElementById(i).style.display = 'none'; });
   await p.evaluate(() => { rrr.engine.resize(); real.call(rrr.engine, 0.016); real.call(rrr.engine, 0.016); rrr.redraw = rrr.play; }); await p.waitForTimeout(250);
-  await p.screenshot({ path: `${out}/${name}${lang === 'sv' ? '-sv' : ''}${extra ? '-' + extra : ''}.png`, timeout: 120000 }); await x.close(); console.log(name);
+  await p.screenshot({ path: `${out}/${name}${lang === 'sv' ? '-sv' : ''}${extra ? '-' + extra : ''}.png`, timeout: 300000 }); await x.close(); console.log(name);
 }
 await b.close();

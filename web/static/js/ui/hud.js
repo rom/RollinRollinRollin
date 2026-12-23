@@ -14,7 +14,7 @@ export class Hud {
     this.el.replaceChildren(...kids, this.banners, this.tip, p); this.el.hidden = false; const pl = this.app.play || {}; const jump = pl.press || pl.w?.rules?.jump; this.tj(jump || this.party_); $('touch').hidden = false; this.el.style.setProperty('--hud', settings.hud); $('tjump').textContent = this.party_ ? '●' : '⬆';
   }
   // the round button is for fingers only
-  tj(on) { $('tjump').hidden = !on || !(this.app.input.last === 'touch' || matchMedia('(hover: none)').matches); }
+  tj(on) { const off = !on || !(this.app.input.last === 'touch' || matchMedia('(hover: none)').matches); $('tjump').hidden = off; this.el.classList.toggle('fingers', !off); }
   hide() { this.el.hidden = true; this.el.replaceChildren(); $('touch').hidden = true; this.film(null); }
   level(p) {
     this.party_ = false; const o = p.o, run = o.run, d = o.def; this.jump = p.w.rules.jump; this.play = p; this.lastS = -1;

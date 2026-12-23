@@ -2,7 +2,7 @@
 // (stereo) modes.
 import * as THREE from '../../vendor/three.bundle.min.js';
 import { LOOKS } from './themes.js';
-import { Surroundings } from './worlds.js';
+import { Surroundings, night } from './worlds.js';
 import { clock, beat } from './stage.js';
 
 export const QUALITY = {
@@ -70,7 +70,7 @@ export class Engine {
     this.sunDir = new THREE.Vector3(...L.sunDir).normalize();
   }
   // "lights out": only a lamp around the ball remains
-  dark(on) { const L = this.look; if (!L) return; const k = on ? 0.05 : 1; this.sun.intensity = L.sunI * k; this.fill.intensity = (L.dark ? 1 : 0.3) * (on ? 0.12 : 1); this.scene.environmentIntensity = L.amb * (on ? 0.06 : 1); }
+  dark(on) { const L = this.look; if (!L) return; night.value = on ? 0.09 : 1; this.scene.fog?.color.set(L.fog).multiplyScalar(on ? 0.02 : 1); const k = on ? 0.05 : 1; this.sun.intensity = L.sunI * k; this.fill.intensity = (L.dark ? 1 : 0.3) * (on ? 0.12 : 1); this.scene.environmentIntensity = L.amb * (on ? 0.06 : 1); }
   time(t, b) { clock.value = t; beat.value = b; }
   render(dt) {
     if (this.env) this.env.update(clock.value, this.cam);

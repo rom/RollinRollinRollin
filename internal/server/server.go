@@ -57,7 +57,7 @@ func newAsset(body []byte, ctype, cache string) *asset {
 	a := &asset{body: body, ctype: ctype, etag: `"` + hex.EncodeToString(sum[:8]) + `"`, cache: cache}
 	if len(body) > 512 && compressible(ctype) {
 		var b bytes.Buffer
-		w, _ := gzip.NewWriterLevel(&b, gzip.BestCompression)
+		w, _ := gzip.NewWriterLevel(&b, 6)
 		w.Write(body)
 		w.Close()
 		if b.Len() < len(body) {
@@ -69,7 +69,7 @@ func newAsset(body []byte, ctype, cache string) *asset {
 
 func compressible(ct string) bool {
 	return strings.HasPrefix(ct, "text/") || strings.Contains(ct, "javascript") || strings.Contains(ct, "json") ||
-		strings.Contains(ct, "svg") || strings.Contains(ct, "manifest")
+		strings.Contains(ct, "svg") || strings.Contains(ct, "mesh") || strings.Contains(ct, "manifest")
 }
 
 // New builds the server. web is the file system with the browser client.
@@ -110,6 +110,8 @@ func New(cfg config.Config, log *slog.Logger, store *scores.Store, web fs.FS, ve
 			ct = "font/woff2"
 		case ".svg":
 			ct = "image/svg+xml"
+		case ".bin":
+			ct = "application/vnd.rollin.mesh"
 		}
 		if ct == "" {
 			ct = "application/octet-stream"

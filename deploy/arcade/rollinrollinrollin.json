@@ -1,23 +1,66 @@
 {
   "id": "rollinrollinrollin",
   "title": "RollinRollinRollin",
-  "tagline": "Roll, jump and race a glass marble down 22 isometric courses",
-  "description": "Guide your marble over twisting isometric tracks, ice, conveyors, springs and half-pipes before the clock runs out. Dodge steelies, munchers, birds and vacuums. Six difficulties from super easy to insane, with music for every course.",
+  "tagline": "Monkeys. Marbles. Missing buns.",
+  "description": "Baron von Knäcke has stolen every cinnamon bun. Roll a monkey, a moose or a very calm capybara in a glass ball through 60 tilting levels in six 3D worlds, or race, bowl, glide and brawl with friends.",
   "genre": "Racing",
-  "color": "#ff3fa4",
+  "released": "2026-12-23",
+  "color": "#ff3b5c",
+  "cover": "rollinrollinrollin.jpg",
+  "players": "1-4",
+  "tags": [
+    "3D",
+    "gamepad",
+    "60 levels",
+    "6 difficulties"
+  ],
   "command": "rollinrollinrollin",
-  "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+  "args": [
+    "-listen",
+    "{address}",
+    "-port",
+    "{port}",
+    "-data-dir",
+    "{data}",
+    "-trusted-proxies",
+    "127.0.0.1/32,::1/128"
+  ],
   "healthPath": "/healthz",
   "idleStop": "30m",
+  "nativeGamepad": true,
   "highScores": {
-    "paths": ["/api/scores?difficulty=all"],
-    "list": "entries",
+    "paths": [
+      "/api/scores?difficulty=all"
+    ],
+    "list": "scores",
     "name": "name",
     "score": "score",
     "date": "date",
     "detail": "difficulty",
     "submitPath": "/api/scores"
   },
+  "controls": [
+    {
+      "keys": "Arrows / WASD / stick",
+      "action": "Tilt the world"
+    },
+    {
+      "keys": "Space / A",
+      "action": "Jump, punch, bowl"
+    },
+    {
+      "keys": "C",
+      "action": "Camera"
+    },
+    {
+      "keys": "R",
+      "action": "Restart level"
+    },
+    {
+      "keys": "Esc / P",
+      "action": "Pause"
+    }
+  ],
   "keys": {
     "up": "ArrowUp",
     "down": "ArrowDown",
@@ -25,20 +68,57 @@
     "right": "ArrowRight",
     "a": "Space",
     "b": "Escape",
-    "start": "Enter",
+    "x": "KeyR",
+    "y": "KeyC",
+    "start": "KeyP",
     "select": "Escape"
   },
-  "nativeGamepad": true,
-  "controls": [
-    { "keys": "← ↑ → ↓ / WASD / stick", "action": "Roll the marble" },
-    { "keys": "Space / Ⓧ / RT", "action": "Brake" },
-    { "keys": "Esc / P / Start", "action": "Pause" },
-    { "keys": "+ / −", "action": "Zoom" },
-    { "keys": "M", "action": "Mute music" }
-  ],
+  "language": {
+    "storage": "rrr.settings",
+    "field": "lang",
+    "create": true
+  },
   "source": {
     "repo": "https://github.com/rom/rollinrollinrollin",
     "build": "make build",
-    "install": ["bin/rollinrollinrollin:rollinrollinrollin"]
+    "install": [
+      "bin/rollinrollinrollin:rollinrollinrollin"
+    ]
+  },
+  "translations": {
+    "sv": {
+      "tagline": "Apor. Kulor. Försvunna bullar.",
+      "description": "Baron von Knäcke har stulit varenda kanelbulle. Rulla en apa, en älg eller en mycket lugn kapybara i en glaskula genom 60 lutande banor i sex 3D-världar, eller tävla, bowla, glid och knuffas med vänner.",
+      "genre": "Racing",
+      "players": "1-4",
+      "tags": [
+        "3D",
+        "handkontroll",
+        "60 banor",
+        "6 svårighetsgrader"
+      ],
+      "controls": [
+        {
+          "keys": "Piltangenter / WASD / spak",
+          "action": "Luta världen"
+        },
+        {
+          "keys": "Mellanslag / A",
+          "action": "Hoppa, slå, bowla"
+        },
+        {
+          "keys": "C",
+          "action": "Kamera"
+        },
+        {
+          "keys": "R",
+          "action": "Starta om banan"
+        },
+        {
+          "keys": "Esc / P",
+          "action": "Paus"
+        }
+      ]
+    }
   }
 }
