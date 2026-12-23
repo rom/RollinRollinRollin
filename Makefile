@@ -18,7 +18,7 @@ build:
 
 test: vet
 	go test ./...
-	node --test tests/
+	node --test tests/*.mjs
 
 vet:
 	go vet ./...

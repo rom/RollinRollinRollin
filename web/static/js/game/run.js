@@ -24,7 +24,7 @@ export class Run {
   }
   bun(n) { this.bunTotal += n; this.buns += n; this.score += Math.round(n * 100 * this.k); if (this.buns >= 100) { this.buns -= 100; if (isFinite(this.lives) && !RULES[this.o.rules].noLife && !RULES[this.o.rules].lives) { this.lives++; this.app.audio.sfx('life'); this.app.hud.toast(t('oneup')); } } }
   async end(r) {
-    const o = this.o, d = this.def, key = `${d.id}|${o.diff}`;
+    this.last = this.def.id; const o = this.o, d = this.def, key = `${d.id}|${o.diff}`;
     if (o.demo) { this.i = this.app.demoNext(); return this.level(true); }
     if (r.type !== 'goal') { this.tries++; saveProgress(); if (isFinite(this.lives) && --this.lives <= 0) return this.finish(false); return this.level(false); }
     progress.goals++; const rows = []; let sum = 0; const add = (k, v) => { if (v) { rows.push([t(k), v]); sum += v; } };
@@ -40,7 +40,7 @@ export class Run {
     if (last) return o.mode === 'challenge' ? this.finish(true) : o.mode === 'buns' ? this.nextSingle() : this.nextSingle(); return this.level(true);
   }
   nextSingle() { this.order = [(this.order[0] + 1) % LEVELS.length]; this.i = 0; return this.level(true); }
-  finish(won) { this.app.gameOver({ mode: this.o.mode, diff: this.o.diff, score: this.score, won, level: this.def?.id || 60, char: this.o.char, rules: this.o.rules, course: this.o.world, cleared: this.cleared }); }
+  finish(won) { this.app.gameOver({ mode: this.o.mode, diff: this.o.diff, score: this.score, won, level: this.def?.id || this.last || 0, char: this.o.char, rules: this.o.rules, course: this.o.world, cleared: this.cleared }); }
   quit() { this.dead = true; if (this.o.mode === 'challenge' && this.score > 0) this.finish(false); else this.app.home(); }
   restart() { if (isFinite(this.lives)) { this.lives--; if (this.lives <= 0) return this.finish(false); } this.tries++; return this.level(false); }
 }
