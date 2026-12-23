@@ -1,0 +1,9 @@
+// Looks of the six worlds: stage colours, light, sky and fog.
+export const LOOKS = {
+  beach: { style: 0, a: '#f0c878', b: '#0f9aa8', b2: ['#ff8a5c', '#ffe3a6'], edge: '#f7f2e6', under: '#c79a5e', rail: '#ff5a4e', rail2: '#ffffff', sky: ['#0b55bd', '#49a8ee', '#c9e6f2'], sun: '#fff0cc', sunI: 2.7, sunDir: [0.5, 0.75, 0.35], amb: 0.62, fog: '#8cc6ea', fogD: 0.003, clouds: 0.42, exposure: 1.0 },
+  woods: { style: 1, a: '#e3b27a', b: '#a8622f', b2: ['#d8483a', '#f3e6cf'], edge: '#6f4a2a', under: '#4c3420', rail: '#b3301f', rail2: '#fff8ea', sky: ['#1c56a0', '#6fb2dc', '#f3d9a4'], sun: '#ffdf9f', sunI: 3.0, sunDir: [-0.55, 0.55, 0.45], amb: 0.6, fog: '#9dc0cc', fogD: 0.0048, clouds: 0.42, exposure: 1.0 },
+  jungle: { style: 2, a: '#c5cf9a', b: '#6f8f52', b2: ['#d9a441', '#e9dcae'], edge: '#7d8465', under: '#555b45', rail: '#d9a441', rail2: '#2c8a5a', sky: ['#1f7f9a', '#7cc6b0', '#f2e6a0'], sun: '#fff0b8', sunI: 3.0, sunDir: [0.35, 0.85, -0.3], amb: 0.6, fog: '#86bd9c', fogD: 0.0062, clouds: 0.35, exposure: 1.02 },
+  sky: { style: 3, a: '#e6e2f2', b: '#7f66d6', b2: ['#f08fb8', '#e8e4f4'], edge: '#ffd873', under: '#d7c8ff', rail: '#ffcf4d', rail2: '#ffffff', sky: ['#1a4fc4', '#5f9ef0', '#f3b8d4'], sun: '#fff0dc', sunI: 2.5, sunDir: [-0.4, 0.7, -0.4], amb: 0.6, fog: '#9dbdf0', fogD: 0.0026, clouds: 0.5, exposure: 1.1 },
+  space: { style: 4, a: '#3a4a86', b: '#1d2650', b2: ['#6a3fa8', '#24305f'], edge: '#aab6d6', under: '#39415c', rail: '#35e0ff', rail2: '#ffffff', sky: ['#05061a', '#140b33', '#2a1050'], sun: '#dfe8ff', sunI: 3.0, sunDir: [0.6, 0.6, 0.5], amb: 0.7, fog: '#0a0a24', fogD: 0.0006, clouds: 0, exposure: 1.15, dark: true },
+  abstract: { style: 5, a: '#f7f3ff', b: '#1a1330', b2: ['#ff2f8f', '#20e0d0'], edge: '#ff2f8f', under: '#2a1c55', rail: '#ffe600', rail2: '#20e0d0', sky: ['#2a0a5a', '#ff4f9a', '#ffd34f'], sun: '#ffffff', sunI: 2.2, sunDir: [0.3, 0.9, 0.4], amb: 0.95, fog: '#8f3f9f', fogD: 0.002, clouds: 0, exposure: 1.0 },
+};
