@@ -1,0 +1,96 @@
+# SELinux policy module for the RollinRollinRollin game server.
+# Build & install: deploy/selinux/build.sh   (needs selinux-policy-devel)
+#
+# Domain rollinrollinrollin_t, entered when systemd executes /usr/local/bin/rollinrollinrollin
+# (rollinrollinrollin_exec_t). The server may:
+#   * bind TCP ports labelled http_port_t (80, 443, 8008, ...) or
+#     rollinrollinrollin_port_t (8080/8443 by default, see build.sh)
+#   * read its configuration (rollinrollinrollin_etc_t) and TLS files (rollinrollinrollin_cert_t)
+#   * manage its data directory (rollinrollinrollin_var_lib_t)
+# It may NOT make outbound connections (no name_connect at all), execute
+# anything (not even itself), read other services' data or use ptrace.
+policy_module(rollinrollinrollin, 1.0.0)
+
+########################################
+# Declarations
+########################################
+
+type rollinrollinrollin_t;
+type rollinrollinrollin_exec_t;
+init_daemon_domain(rollinrollinrollin_t, rollinrollinrollin_exec_t)
+
+# /etc/rollinrollinrollin
+type rollinrollinrollin_etc_t;
+files_config_file(rollinrollinrollin_etc_t)
+
+# /etc/rollinrollinrollin/tls
+type rollinrollinrollin_cert_t;
+files_type(rollinrollinrollin_cert_t)
+
+# /var/lib/rollinrollinrollin (scores)
+type rollinrollinrollin_var_lib_t;
+files_type(rollinrollinrollin_var_lib_t)
+
+# extra listening ports:  semanage port -a -t rollinrollinrollin_port_t -p tcp 8080
+type rollinrollinrollin_port_t;
+corenet_port(rollinrollinrollin_port_t)
+
+type rollinrollinrollin_unit_file_t;
+systemd_unit_file(rollinrollinrollin_unit_file_t)
+
+########################################
+# Local policy
+########################################
+
+# process: signals to itself (Go runtime), rlimits, capability and
+# privilege drop done by the built-in sandbox
+allow rollinrollinrollin_t self:process { signal_perms setrlimit setcap getcap getsched };
+# net_bind_service: ports < 1024; setuid/setgid/setpcap: only used when the
+# server is started as root with -user (not under the shipped unit)
+allow rollinrollinrollin_t self:capability { net_bind_service setuid setgid setpcap };
+dontaudit rollinrollinrollin_t self:capability { dac_override dac_read_search sys_admin };
+allow rollinrollinrollin_t self:fifo_file rw_fifo_file_perms;
+allow rollinrollinrollin_t self:unix_dgram_socket create_socket_perms;
+allow rollinrollinrollin_t self:unix_stream_socket create_stream_socket_perms;
+
+# network: listen only. No name_connect rule exists for this domain, so
+# every outbound TCP connection is denied.
+allow rollinrollinrollin_t self:tcp_socket { create_stream_socket_perms };
+corenet_tcp_bind_generic_node(rollinrollinrollin_t)
+corenet_tcp_bind_http_port(rollinrollinrollin_t)
+allow rollinrollinrollin_t rollinrollinrollin_port_t:tcp_socket name_bind;
+corenet_sendrecv_all_client_packets(rollinrollinrollin_t)
+
+# configuration and TLS (read only; certificates are replaced by rename, so
+# directories must be listable)
+list_dirs_pattern(rollinrollinrollin_t, rollinrollinrollin_etc_t, rollinrollinrollin_etc_t)
+read_files_pattern(rollinrollinrollin_t, rollinrollinrollin_etc_t, rollinrollinrollin_etc_t)
+list_dirs_pattern(rollinrollinrollin_t, rollinrollinrollin_cert_t, rollinrollinrollin_cert_t)
+read_files_pattern(rollinrollinrollin_t, rollinrollinrollin_cert_t, rollinrollinrollin_cert_t)
+read_lnk_files_pattern(rollinrollinrollin_t, rollinrollinrollin_cert_t, rollinrollinrollin_cert_t)
+
+# data directory: atomic writes (temp file + rename) and fsync
+manage_dirs_pattern(rollinrollinrollin_t, rollinrollinrollin_var_lib_t, rollinrollinrollin_var_lib_t)
+manage_files_pattern(rollinrollinrollin_t, rollinrollinrollin_var_lib_t, rollinrollinrollin_var_lib_t)
+files_var_lib_filetrans(rollinrollinrollin_t, rollinrollinrollin_var_lib_t, { dir file })
+
+# what the Go runtime and standard library read
+kernel_read_system_state(rollinrollinrollin_t)
+kernel_read_kernel_sysctls(rollinrollinrollin_t)
+kernel_read_net_sysctls(rollinrollinrollin_t)
+dev_read_urand(rollinrollinrollin_t)
+dev_read_rand(rollinrollinrollin_t)
+dev_rw_null(rollinrollinrollin_t)
+dev_read_sysfs(rollinrollinrollin_t)
+files_read_etc_files(rollinrollinrollin_t)
+miscfiles_read_localization(rollinrollinrollin_t)
+fs_getattr_all_fs(rollinrollinrollin_t)
+auth_read_passwd(rollinrollinrollin_t)
+logging_send_syslog_msg(rollinrollinrollin_t)
+
+# explicitly no execution of anything, no outbound connections, no ptrace
+gen_require(`
+	attribute port_type;
+')
+neverallow rollinrollinrollin_t self:capability sys_ptrace;
+neverallow rollinrollinrollin_t port_type:tcp_socket name_connect;

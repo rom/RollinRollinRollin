@@ -1,0 +1,52 @@
+## <summary>RollinRollinRollin game server.</summary>
+
+########################################
+## <summary>
+##	Read the RollinRollinRollin configuration.
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`rollinrollinrollin_read_config',`
+	gen_require(`
+		type rollinrollinrollin_etc_t;
+	')
+	files_search_etc($1)
+	list_dirs_pattern($1, rollinrollinrollin_etc_t, rollinrollinrollin_etc_t)
+	read_files_pattern($1, rollinrollinrollin_etc_t, rollinrollinrollin_etc_t)
+')
+
+########################################
+## <summary>
+##	Install TLS certificates for RollinRollinRollin (e.g. from a certbot
+##	deploy hook running in another domain).
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`rollinrollinrollin_manage_certs',`
+	gen_require(`
+		type rollinrollinrollin_cert_t;
+	')
+	manage_dirs_pattern($1, rollinrollinrollin_cert_t, rollinrollinrollin_cert_t)
+	manage_files_pattern($1, rollinrollinrollin_cert_t, rollinrollinrollin_cert_t)
+')
+
+########################################
+## <summary>
+##	Read the RollinRollinRollin data (scores), e.g. for backups.
+## </summary>
+## <param name="domain">
+##	<summary>Domain allowed access.</summary>
+## </param>
+#
+interface(`rollinrollinrollin_read_data',`
+	gen_require(`
+		type rollinrollinrollin_var_lib_t;
+	')
+	files_search_var_lib($1)
+	list_dirs_pattern($1, rollinrollinrollin_var_lib_t, rollinrollinrollin_var_lib_t)
+	read_files_pattern($1, rollinrollinrollin_var_lib_t, rollinrollinrollin_var_lib_t)
+')

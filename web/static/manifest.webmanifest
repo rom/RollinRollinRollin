@@ -1,0 +1,1 @@
+{ "name": "RollinRollinRollin", "short_name": "Rollin³", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "any", "background_color": "#2b1055", "theme_color": "#2b1055", "icons": [{ "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml" }, { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }] }
