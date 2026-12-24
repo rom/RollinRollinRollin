@@ -10,7 +10,8 @@ balls to get them back. You do not steer the ball: you tilt the world, and
 the ball does what balls do.
 
 A 3D game for the web browser in the spirit of *Super Monkey Ball*, on phones,
-tablets, computers and very large TVs. In English and Swedish.
+tablets, computers and very large TVs. In English and Swedish
+(pick a flag in the top right corner).
 🇸🇪 *Finns på svenska: klicka på flaggan.*
 
 ## Start

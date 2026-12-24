@@ -6,7 +6,7 @@ import { LEVELS, RACES, WORLDS, buildLevel } from '../web/static/js/sim/levels.j
 import { DIFFS, DIFF_IDS } from '../web/static/js/sim/track.js';
 import { World, newBall, R } from '../web/static/js/sim/physics.js';
 import { solve } from '../web/static/js/sim/bot.js';
-import { STRINGS, t, L } from '../web/static/js/i18n.js';
+import { STRINGS, t, L, detectLang, suggestLang, setLang } from '../web/static/js/i18n.js';
 import { settings, DEFAULT_KEYS } from '../web/static/js/game/settings.js';
 import { HELP } from '../web/static/js/ui/helptext.js';
 import { STORY } from '../web/static/js/game/story.js';
@@ -69,4 +69,16 @@ test('every imported or named file exists', () => {
   for (const [f, s] of src) for (const m of s.matchAll(/from '(\.[^']+)'/g)) assert.ok(existsSync(new URL(m[1], 'file://' + f)), `${f}: ${m[1]}`);
   for (const l of Object.values(HELP)) for (const e of l) if (e[0] === 'img') assert.ok(existsSync(web + e[1]), e[1]);
   for (const c of ['bosse', 'gunnar', 'signe', 'lars', 'kvack', 'greta', 'zorp', 'baron']) assert.ok(existsSync(`${web}img/chars/${c}.webp`), c);
+});
+
+test('every text has the same placeholders in both languages', () => {
+  const holes = (s) => (s.match(/\{\d+\}/g) || []).sort().join(); for (const [k, v] of Object.entries(STRINGS)) { assert.ok(v[0] && v[1], k); assert.equal(holes(v[0]), holes(v[1]), k); }
+});
+
+test('the browser decides the language until the player picks one', () => {
+  const store = {}, old = {}; const put = (k, value) => { old[k] ??= Object.getOwnPropertyDescriptor(globalThis, k) || null; Object.defineProperty(globalThis, k, { value, configurable: true, writable: true }); };
+  put('localStorage', { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } }); put('location', { search: '' }); put('document', { documentElement: {} });
+  const pick = (languages, server) => { settings.lang = ''; put('navigator', { languages }); detectLang(); suggestLang(server); return settings.lang; };
+  assert.equal(pick(['sv-SE', 'en'], 'en'), 'sv'); assert.equal(pick(['en-GB', 'sv'], 'sv'), 'en'); assert.equal(pick(['de'], 'sv'), 'sv'); assert.equal(pick(['de'], ''), 'en');
+  setLang('sv'); assert.equal(JSON.parse(store['rrr.settings']).lang, 'sv'); for (const [k, d] of Object.entries(old)) if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k];
 });

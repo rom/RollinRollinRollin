@@ -1,4 +1,4 @@
-import { settings } from './game/settings.js';
+import { settings, save, autoLang } from './game/settings.js';
 export const LANGS = { en: { name: 'English', flag: 'gb' }, sv: { name: 'Svenska', flag: 'se' } };
 // [English, Swedish]
 const S = {
@@ -46,6 +46,13 @@ export const STRINGS = S;
 export function detectLang() {
   const q = new URLSearchParams(location.search).get('arcade-lang') || new URLSearchParams(location.search).get('lang');
   if (q === 'sv' || q === 'en') settings.lang = q;
-  if (!settings.lang) settings.lang = (navigator.languages || [navigator.language || 'en']).map((x) => x.slice(0, 2)).find((x) => x === 'sv' || x === 'en') || 'en';
+  if (!settings.lang) {
+    const l = (navigator.languages || [navigator.language || 'en']).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === 'sv' || x === 'en');
+    settings.lang = l || 'en'; autoLang.on = true; autoLang.unknown = !l;
+  }
   document.documentElement.lang = settings.lang;
 }
+/** The server's suggestion, for browsers that prefer neither language. */
+export function suggestLang(l) { if (autoLang.unknown && (l === 'sv' || l === 'en')) settings.lang = document.documentElement.lang = l; }
+/** The player's own choice. */
+export function setLang(l) { settings.lang = document.documentElement.lang = l; autoLang.on = autoLang.unknown = false; save(); }
