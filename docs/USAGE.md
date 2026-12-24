@@ -19,8 +19,8 @@ player 1 uses the arrows and Space, player 2 uses WASD and C.
 
 ## Language
 
-Click a flag on the title screen, or go to Settings → Game. New players
-get the language of their browser.
+Click a flag in the top right corner of any menu, or go to Settings → Game.
+Until then the game follows the language of the browser.
 
 ## Ways to play
 
@@ -117,7 +117,7 @@ bin/rollinrollinrollin -port 9000 -print-config
 | `-http-redirect-port` | With TLS: also listen on this port and redirect HTTP to HTTPS (0 = off) | `0` |
 | `-idle-timeout` | HTTP keep-alive idle timeout | `2m0s` |
 | `-landlock` | Restrict file system and network access with Landlock | `true` |
-| `-language` | Language for new players: en, sv or empty (use the browser language) |  |
+| `-language` | Language for browsers that prefer neither English nor Swedish: en, sv or empty (English) |  |
 | `-listen` | IP address to listen on (0.0.0.0, ::, 127.0.0.1, ...) | `0.0.0.0` |
 | `-log-format` | Text or json | `text` |
 | `-log-level` | Debug, info, warn or error | `info` |

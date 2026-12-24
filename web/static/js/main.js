@@ -7,7 +7,7 @@ import { UI } from './ui/ui.js';
 import { Net } from './net.js';
 import { Arcade } from './arcade.js';
 import { settings, hasSettings } from './game/settings.js';
-import { detectLang, t } from './i18n.js';
+import { detectLang, suggestLang, t } from './i18n.js';
 import { Run } from './game/run.js';
 import { Film } from './game/film.js';
 import { Lounge } from './game/lounge.js';
@@ -37,7 +37,7 @@ class App {
   // The server suggests settings to players who have none of their own yet.
   defaults(c) {
     this.diffs = (c.difficulties || []).map((d) => d.id).filter((d) => DIFF_IDS.includes(d)); if (!this.diffs.length) this.diffs = DIFF_IDS;
-    if (!hasSettings) { if (c.lang && !new URLSearchParams(location.search).has('arcade-lang')) settings.lang = document.documentElement.lang = c.lang; for (const k of ['theme', 'quality', 'music', 'sfx', 'difficulty']) if (c[k] !== undefined) settings[k] = c[k]; this.ui.look(); this.apply(); }
+    suggestLang(c.lang); if (!hasSettings) { for (const k of ['theme', 'quality', 'music', 'sfx', 'difficulty']) if (c[k] !== undefined) settings[k] = c[k]; this.ui.look(); this.apply(); }
     if (!this.diffs.includes(settings.difficulty)) settings.difficulty = this.diffs.includes('normal') ? 'normal' : this.diffs[0];
   }
   frame(now) {

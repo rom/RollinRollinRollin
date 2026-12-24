@@ -27,7 +27,7 @@ export class Run {
     this.last = this.def.id; const o = this.o, d = this.def, key = `${d.id}|${o.diff}`;
     if (o.demo) { this.i = this.app.demoNext(); return this.level(true); }
     if (r.type !== 'goal') { this.tries++; saveProgress(); if (isFinite(this.lives) && --this.lives <= 0) return this.finish(false); return this.level(false); }
-    progress.goals++; const rows = []; let sum = 0; const add = (k, v) => { if (v) { rows.push([t(k), v]); sum += v; } };
+    progress.goals++; const rows = []; let sum = 0; const add = (k, v) => { if (v) { rows.push([k, v]); sum += v; } };
     const old = progress.best[key], best = !Object.values(o.mods).some(Boolean) && (!old || r.time < old); if (best) { progress.best[key] = Math.round(r.time * 1000) / 1000; if (o.mode === 'time' && JSON.stringify(progress.ghosts).length < 2.5e6) progress.ghosts[key] = { c: o.char, p: r.rec }; }
     const st = 1 + (r.left === 0 ? 1 : 0) + (r.time < r.limit * 0.5 ? 1 : 0); progress.stars[key] = Math.max(progress.stars[key] || 0, st);
     const skip = r.goal.type === 'red' ? 4 : r.goal.type === 'green' ? 2 : 0; if (!r.untimed) add('timebonus', Math.round((r.limit - r.time) * 100) * (r.time < r.limit / 2 ? 2 : 1)); if (r.left === 0 && r.max) add('perfbonus', 5000); if (skip && o.mode === 'challenge') add('warpbonus', skip * 5000); const got = Math.round(sum * this.k); this.score += got; this.cleared++;

@@ -18,7 +18,9 @@ const stored = read(S);
 export const hasSettings = 'theme' in stored;
 export const settings = { ...structuredClone(DEFAULTS), ...stored };
 settings.keys = { ...DEFAULT_KEYS, ...settings.keys };
-export const save = () => write(S, settings);
+// A language taken from the browser is not saved, so the browser keeps deciding.
+export const autoLang = { on: false, unknown: false };
+export const save = () => write(S, autoLang.on ? { ...settings, lang: '' } : settings);
 export const resetSettings = () => { for (const k in DEFAULTS) settings[k] = structuredClone(DEFAULTS[k]); save(); };
 export const progress = { story: 0, best: {}, ghosts: {}, stars: {}, buns: 0, falls: 0, goals: 0, seen: {}, local: {}, ...read(P) };
 export const saveProgress = () => write(P, progress);

@@ -317,7 +317,7 @@ func fields() []field {
 		mk("difficulties", nil, "comma separated difficulties offered (default: all)", func() (func(*Config) any, func(*Config, string) error) {
 			return list(func(c *Config) *[]string { return &c.Game.Difficulties })
 		}),
-		mk("language", nil, "language for new players: en, sv or empty (use the browser language)", func() (func(*Config) any, func(*Config, string) error) {
+		mk("language", nil, "language for browsers that prefer neither English nor Swedish: en, sv or empty (English)", func() (func(*Config) any, func(*Config, string) error) {
 			return str(func(c *Config) *string { return &c.Game.Language })
 		}),
 		mk("theme", nil, "default theme: candy, midnight, nordic, retro, jungle or contrast", func() (func(*Config) any, func(*Config, string) error) {
